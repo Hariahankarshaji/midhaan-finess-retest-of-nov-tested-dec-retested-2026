@@ -38,10 +38,15 @@
 | 7 | `Auto-Assign Lowest Rates` fails after changing vendor price | `emak.finesstvm.test.ekatra.in` | 31/12/2026 | **STILL BROKEN** | Stale inline `onchange` rate until full page reload |
 | 8 | `PO Planned` → `Flat List` price mismatch after adding & re-adding vendor | `emak.finesstvm.test.ekatra.in` | 31/12/2026 | **STILL BROKEN** | Overwrites `PO Rate` with master price (`5`/`2`) instead of locked PO (`0`/`25`) |
 | 9 | No edit option for vendor price on `PO Planned` → `Flat List` | `emak.finesstvm.test.ekatra.in` | 31/12/2026 | **FIXED** | Inline `PO Rate` input & save buttons enabled on `DRAFT`, `ISSUED`, `COMPLETED` |
+| 10 | Customer Master **Product Margin Mapping → `All`** HTTP 500 | `emak.finesstvm.test.ekatra.in` | 31/12/2026 | **FIXED** | All `length=-1` calls returned `200 OK` (`63` / `130` rows) |
+| 11 | Duplicate product option in **Expense Master → `Assign Products`** | `emak.finesstvm.test.ekatra.in` | 31/12/2026 | **FIXED** | `130` rows = `130` unique IDs (`Green Chilly` has 2 distinct Product Master records) |
+| 12 | Quotation **`Reset to Master`** freezes screen / modal | `emak.finesstvm.test.ekatra.in` | 31/12/2026 | **FIXED** | `200 OK`, resets `6.00 → 5.00`, closes cleanly (`.modal-backdrop = 0`) |
+| 13 | Quotation **`Purchase Price = 0`** stuck on previous total | `emak.finesstvm.test.ekatra.in` | 31/12/2026 | **FIXED** | Updates immediately to `0.00` (does not stay stuck at `1,211,550.00`) |
+| 14 | **`Saved as Draft`** SweetAlert empty Select2 dropdown | `emak.finesstvm.test.ekatra.in` | 31/12/2026 | **FIXED** | Verified on `/order/543/edit` & `/order/519/edit` — clean modal with `OK` only |
 
 ---
 
 ## 3. Totals Snapshot
 - **Total Orders Created & Verified:** `110+` orders (`~5,500+` line items across both domains)
-- **Dec 31 Retests:** `7` checked → **`5` STILL BROKEN** | **`2` FIXED**
+- **Dec 31 Retests:** `12` checked → **`5` STILL BROKEN** | **`7` FIXED**
 - **CSV Export:** See [bug-report.csv](./bug-report.csv) for Google Sheets / Excel ready rows.
