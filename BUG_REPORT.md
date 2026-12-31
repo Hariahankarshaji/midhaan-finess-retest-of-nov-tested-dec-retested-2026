@@ -134,6 +134,11 @@
 - **FIXED-002:** `/orders/confirmed/{id}/edit` `HTTP 500` (`ParseError` at `confirmed-orders/edit.blade.php:414`) — verified fixed 24/12/2026.
 - **FIXED-003:** 4-vendor Add → Remove last → Add new → Save error popup in Purchase Planning — verified fixed 31/12/2026.
 - **FIXED-004:** Inline vendor price edit option on `PO Planned` → `Flat List` — verified editable across `DRAFT`, `ISSUED`, `COMPLETED` on 31/12/2026.
+- **FIXED-005 (was BUG-007):** Customer Master **Product Margin Mapping → `All`** DataTables `HTTP 500` — verified fixed 31/12/2026 (`200 OK`, `63` / `130` rows).
+- **FIXED-006:** Duplicate product option in **Expense Master → `Assign Products`** — verified fixed 31/12/2026 (`130` unique IDs; `Green Chilly` exists as two distinct Product Master records `102` and `141`).
+- **FIXED-007:** Quotation **`Reset to Master`** freezes screen / modal — verified fixed 31/12/2026 (`200 OK`, resets `6.00 → 5.00`, closes cleanly).
+- **FIXED-008 (was BUG-008):** Quotation **`Purchase Price = 0`** stuck on previous total — verified fixed 31/12/2026 (updates immediately to `0.00`).
+- **FIXED-009:** **`Saved as Draft`** SweetAlert empty Select2 dropdown (`"No results found"`) — verified fixed 31/12/2026 on `/order/543/edit` & `/order/519/edit`.
 
 ---
 
