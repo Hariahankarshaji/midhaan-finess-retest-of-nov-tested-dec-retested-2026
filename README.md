@@ -18,16 +18,20 @@ Comprehensive black-box QA report, test execution summary, and verified bug trac
 | [bug-report.csv](./bug-report.csv) | Spreadsheet-ready 11-column CSV for Google Sheets / Excel import |
 
 ## Dec 31, 2026 Retest Snapshot
-- **Total Retested:** `7` reported bugs (`5` **STILL BROKEN**, `2` **FIXED**)
-- **Critical Open Bugs:**
-  1. `Product List` (`Approval Matrix`) **Confirm** only confirms `1` of `60` orders when a single customer has multiple orders on the same ship (`saved_count: 1`).
+- **Total Retested:** `12` reported bugs (`5` **STILL BROKEN**, `7` **FIXED**)
+- **Still Broken:**
+  1. **Emergency PO `+ New Emergency / Direct PR` dropdown** excludes `DRAFT` orders that *are* visible in `Map` and `Add Item`.
   2. **Emergency PO split/divide stock** leaves Line 1's `quantity` unreduced, inflating **PO** and **Supplier Packing List** totals (`200 → 300 KG`).
   3. **Round Off** in `New Purchase Bill Entry` (GRN) is hardcoded static text (`+₹0.00`) and never rounds totals.
-  4. **Emergency PO `+ New Emergency / Direct PR` dropdown** excludes `DRAFT` orders that *are* visible in `Map` and `Add Item`.
-  5. **Auto-Assign Lowest Rates** uses stale inline `onchange` prices after in-session vendor price updates.
-  6. **`PO Planned` → `Flat List`** overwrites `PO Rate` with master price instead of Draft PO's locked price when re-adding the original vendor.
-- **Confirmed Fixed:**
+  4. **Auto-Assign Lowest Rates** uses stale inline `onchange` prices after in-session vendor price updates.
+  5. **`PO Planned` → `Flat List`** overwrites `PO Rate` with master price instead of Draft PO's locked price when re-adding the original vendor.
+- **Confirmed Fixed (Dec 24–31, 2026):**
   - `/order/create` `HTTP 500` crash (`Undefined array key "master_packing"`)
   - `/orders/confirmed/{id}/edit` `HTTP 500` crash (`confirmed-orders/edit.blade.php:414`)
   - 4-vendor Add → Remove last → Add new → Save error popup in Purchase Planning
   - Inline vendor price editing in `PO Planned` → `Flat List`
+  - Customer Master **Product Margin Mapping → `All`** DataTables `HTTP 500`
+  - Duplicate product option in **Expense Master → `Assign Products`**
+  - Quotation **`Reset to Master`** freezing screen / modal
+  - Quotation **`Purchase Price = 0`** leaving previous total stuck
+  - **`Saved as Draft`** SweetAlert empty Select2 dropdown (`"No results found"`)
